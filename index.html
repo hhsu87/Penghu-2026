@@ -1,462 +1,414 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth text-base antialiased">
+<html lang="zh-TW" class="scroll-smooth antialiased">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>澎湖五日 - 頂級客製行程</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: { DEFAULT: '#163a4a', light: '#255163' },
-                        sand: { DEFAULT: '#f5f2eb', dark: '#e8e4da' },
-                        gold: '#dfa24b',
-                        rust: '#c85a48',
-                        dark: '#2c3539',
-                    },
-                    fontFamily: {
-                        serif: ['"Noto Serif TC"', 'serif'],
-                        sans: ['"Noto Sans TC"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                        playfair: ['"Playfair Display"', 'serif'],
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>澎湖五天四夜 2026｜Penghu 5-Day Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: { DEFAULT: '#0f4c81', deep: '#12384d', light: '#e8f4fb', soft: '#f3fbff' },
+            sand: { DEFAULT: '#f7f4ee', line: '#e5ded2' },
+            coral: '#dd705c',
+            gold: '#d9a441',
+            ink: '#24313a'
+          },
+          fontFamily: {
+            sans: ['Noto Sans TC', 'system-ui', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
         }
-    </script>
-
-    <style>
-        body {
-            background-color: theme('colors.sand.DEFAULT');
-            color: theme('colors.dark');
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body { background: #f7f4ee; color: #24313a; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn .28s ease-out both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .safe-top { padding-top: max(1rem, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+    .map-link { touch-action: manipulation; }
+  </style>
 </head>
-<body class="font-sans min-h-screen pb-24">
-
-    <!-- 1. Hero Section -->
-    <header class="bg-navy text-white px-6 pt-12 pb-8 rounded-b-3xl md:rounded-none shadow-lg relative z-10 overflow-hidden">
-        <div class="max-w-2xl mx-auto relative">
-            <!-- Language Toggle Button -->
-            <button onclick="toggleLang()" id="lang-btn" class="absolute -top-6 right-0 px-3 py-1 text-xs font-mono font-bold border border-white/30 rounded-full text-white hover:bg-white/10 transition-colors z-20">
-                EN
-            </button>
-
-            <!-- Title -->
-            <div class="mb-8">
-                <div class="text-white/60 tracking-[0.2em] text-xs font-mono mb-2 uppercase" id="ui-hero-sub">Penghu · 2026 · May</div>
-                <h1 class="text-[3.5rem] leading-none font-serif font-black tracking-widest mb-3" id="ui-hero-title">
-                    澎湖<span class="text-gold font-playfair italic pr-2">五日</span>
-                </h1>
-                <p class="text-white/80 text-sm tracking-widest font-sans" id="ui-hero-desc">四人同行 · 兩段跳島 · 一場花火</p>
-            </div>
-
-            <!-- Stats Grid -->
-            <div class="grid grid-cols-2 border border-navy-light rounded-xl overflow-hidden mb-6 bg-white/5 backdrop-blur-sm">
-                <div class="p-4 border-r border-b border-navy-light">
-                    <div class="text-white/50 text-[0.65rem] tracking-widest uppercase mb-1">Dates</div>
-                    <div class="font-playfair text-xl tracking-wide">5/13—17</div>
-                    <div class="text-white/60 text-xs mt-1" id="ui-stat-days">三 · 四 · 五 · 六 · 日</div>
-                </div>
-                <div class="p-4 border-b border-navy-light">
-                    <div class="text-white/50 text-[0.65rem] tracking-widest uppercase mb-1">Group</div>
-                    <div class="font-playfair text-xl tracking-wide">4 PAX</div>
-                    <div class="text-white/60 text-xs mt-1" id="ui-stat-nights">5天4夜</div>
-                </div>
-                <div class="p-4 border-r border-navy-light">
-                    <div class="text-white/50 text-[0.65rem] tracking-widest uppercase mb-1">Hops</div>
-                    <div class="font-playfair text-xl tracking-wide">2 + 1</div>
-                    <div class="text-white/60 text-xs mt-1" id="ui-stat-hops">雙島 · 七美</div>
-                </div>
-                <div class="p-4">
-                    <div class="text-white/50 text-[0.65rem] tracking-widest uppercase mb-1">Special</div>
-                    <div class="font-serif text-xl tracking-wide" id="ui-stat-special">花火 · 摩西</div>
-                    <div class="text-white/60 text-xs mt-1" id="ui-stat-special-sub">煙火 · 退潮分海</div>
-                </div>
-            </div>
-
-            <!-- Flights -->
-            <div class="space-y-2">
-                <div class="flex items-center justify-between border border-navy-light bg-white/5 rounded-xl p-3 backdrop-blur-sm">
-                    <div class="flex items-center gap-3">
-                        <span class="px-2 py-0.5 border border-white/30 rounded text-xs text-white/80" id="ui-flight-out">去程</span>
-                        <div class="font-playfair text-lg tracking-wide">RMQ <span class="text-white/50 text-xs font-sans tracking-normal mx-1">10:25 →</span> MZG <span class="text-white/50 text-xs font-sans tracking-normal ml-1">11:10</span></div>
-                    </div>
-                    <div class="text-right text-white/50 text-xs font-mono">B7-8637<br>5/13</div>
-                </div>
-                <div class="flex items-center justify-between border border-navy-light bg-white/5 rounded-xl p-3 backdrop-blur-sm">
-                    <div class="flex items-center gap-3">
-                        <span class="px-2 py-0.5 border border-white/30 rounded text-xs text-white/80" id="ui-flight-in">回程</span>
-                        <div class="font-playfair text-lg tracking-wide">MZG <span class="text-white/50 text-xs font-sans tracking-normal mx-1">08:55 →</span> TSA <span class="text-white/50 text-xs font-sans tracking-normal ml-1">09:45</span></div>
-                    </div>
-                    <div class="text-right text-white/50 text-xs font-mono">B7-8602<br>5/17</div>
-                </div>
-            </div>
+<body class="font-sans min-h-screen pb-20">
+  <header class="bg-ocean-deep text-white rounded-b-[2rem] shadow-lg safe-top px-5 pb-7 relative overflow-hidden">
+    <div class="absolute -right-16 -top-20 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+    <div class="absolute right-8 bottom-8 text-[9rem] leading-none opacity-[0.06] font-display italic">海</div>
+    <div class="max-w-3xl mx-auto relative z-10">
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <div class="font-mono text-[0.68rem] tracking-[0.24em] text-white/55 uppercase" data-i18n="heroKicker">Penghu · May 2026</div>
+          <h1 class="mt-3 text-[3.1rem] leading-none font-black tracking-tight" data-i18n-html="heroTitle">澎湖<span class="font-display italic text-gold ml-1">五日</span></h1>
+          <p class="mt-3 text-sm tracking-widest text-white/80" data-i18n="heroDesc">四人同行 · 兩段跳島 · 一場花火</p>
         </div>
-    </header>
+        <button id="langBtn" class="shrink-0 mt-1 px-3 py-1.5 rounded-full border border-white/25 bg-white/10 text-xs font-bold tracking-wide active:scale-95">EN</button>
+      </div>
 
-    <main class="max-w-2xl mx-auto px-4 -mt-4 relative z-20">
-        <!-- 2. Weather Widget -->
-        <div class="bg-sand rounded-2xl p-4 shadow-sm border border-sand-dark mb-6">
-            <div class="flex justify-between items-end mb-3 px-1">
-                <div class="text-xs text-dark/50 tracking-widest" id="ui-weather-title">澎湖 7 日天氣 · 中央氣象署</div>
-                <a href="#" class="text-[0.65rem] text-navy font-bold hover:underline flex items-center gap-1" id="ui-weather-link">完整預報 ↗</a>
-            </div>
-            <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1 text-center">
-                <div class="shrink-0 bg-white border-2 border-sand-dark rounded-lg p-2 w-[72px] shadow-sm">
-                    <div class="text-xs font-mono mb-1">5/13</div><div class="text-xl mb-1">🌤️</div>
-                    <div class="font-mono text-xs font-bold">26°<span class="text-dark/40 font-normal">/23°</span></div>
-                </div>
-                <div class="shrink-0 bg-white/50 border border-sand-dark rounded-lg p-2 w-[72px]">
-                    <div class="text-xs font-mono mb-1 text-dark/70">5/14</div><div class="text-xl mb-1 opacity-80">☁️</div>
-                    <div class="font-mono text-xs font-bold text-dark/80">23°<span class="text-dark/40 font-normal">/22°</span></div>
-                </div>
-                <div class="shrink-0 bg-white/50 border border-sand-dark rounded-lg p-2 w-[72px]">
-                    <div class="text-xs font-mono mb-1 text-dark/70">5/15</div><div class="text-xl mb-1 opacity-80">⛅</div>
-                    <div class="font-mono text-xs font-bold text-dark/80">24°<span class="text-dark/40 font-normal">/22°</span></div>
-                </div>
-                <div class="shrink-0 bg-white/50 border border-sand-dark rounded-lg p-2 w-[72px]">
-                    <div class="text-xs font-mono mb-1 text-dark/70">5/16</div><div class="text-xl mb-1 opacity-80">☀️</div>
-                    <div class="font-mono text-xs font-bold text-dark/80">27°<span class="text-dark/40 font-normal">/24°</span></div>
-                </div>
-                <div class="shrink-0 bg-white/50 border border-sand-dark rounded-lg p-2 w-[72px]">
-                    <div class="text-xs font-mono mb-1 text-dark/70">5/17</div><div class="text-xl mb-1 opacity-80">🌤️</div>
-                    <div class="font-mono text-xs font-bold text-dark/80">26°<span class="text-dark/40 font-normal">/23°</span></div>
-                </div>
-            </div>
+      <div class="grid grid-cols-2 gap-2 mt-7">
+        <div class="rounded-2xl bg-white/8 border border-white/12 p-3">
+          <div class="text-[0.65rem] uppercase font-mono text-white/45">Dates</div>
+          <div class="font-display text-2xl mt-1">5/13—17</div>
+          <div class="text-xs text-white/55 mt-1" data-i18n="dateSub">三 · 四 · 五 · 六 · 日</div>
         </div>
+        <div class="rounded-2xl bg-white/8 border border-white/12 p-3">
+          <div class="text-[0.65rem] uppercase font-mono text-white/45">Group</div>
+          <div class="font-display text-2xl mt-1">4 PAX</div>
+          <div class="text-xs text-white/55 mt-1" data-i18n="groupSub">5天4夜</div>
+        </div>
+        <div class="rounded-2xl bg-white/8 border border-white/12 p-3">
+          <div class="text-[0.65rem] uppercase font-mono text-white/45">Hotel</div>
+          <div class="font-display text-xl mt-1">2 Stops</div>
+          <div class="text-xs text-white/55 mt-1" data-i18n="hotelSub">澎澄 → 喜來登</div>
+        </div>
+        <div class="rounded-2xl bg-white/8 border border-white/12 p-3">
+          <div class="text-[0.65rem] uppercase font-mono text-white/45">Car</div>
+          <div class="font-display text-xl mt-1">5/13—15</div>
+          <div class="text-xs text-white/55 mt-1" data-i18n="carSub">帝威機場站取車 · 碼頭站還車</div>
+        </div>
+      </div>
 
-        <!-- 3. Tabs Navigation -->
-        <div class="border-b-2 border-sand-dark mb-8 sticky top-0 bg-sand/90 backdrop-blur-md z-30 pt-2">
-            <div class="flex overflow-x-auto no-scrollbar" id="tabs-container">
-                <!-- Rendered via JS -->
+      <div class="mt-4 space-y-2">
+        <div class="rounded-2xl border border-white/12 bg-white/8 p-3 flex justify-between items-center gap-3">
+          <div><span class="text-xs border border-white/25 rounded px-2 py-0.5 text-white/75" data-i18n="outbound">去程</span><span class="font-display text-lg ml-3">RMQ 10:25 → MZG 11:10</span></div>
+          <div class="text-right text-xs font-mono text-white/45">B7-8637<br>5/13</div>
+        </div>
+        <div class="rounded-2xl border border-white/12 bg-white/8 p-3 flex justify-between items-center gap-3">
+          <div><span class="text-xs border border-white/25 rounded px-2 py-0.5 text-white/75" data-i18n="returnTrip">回程</span><span class="font-display text-lg ml-3">MZG 08:55 → TSA 09:45</span></div>
+          <div class="text-right text-xs font-mono text-white/45">B7-8602<br>5/17</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 -mt-4 relative z-20">
+    <section class="rounded-3xl bg-white border border-sand-line shadow-sm p-4 mb-4">
+      <div class="flex justify-between items-end gap-3 mb-3">
+        <div>
+          <div class="font-bold text-ocean-deep" data-i18n="weatherTitle">每日天氣</div>
+          <div class="text-xs text-ink/45" data-i18n="weatherNote">出海與花火節前請再確認最新預報</div>
+        </div>
+        <a class="text-xs font-bold text-ocean map-link" target="_blank" rel="noopener" href="https://weather.com/zh-TW/weather/tenday/l/Penghu%2BCounty%2BPenghu%2BCounty?placeId=b09f4ab84ba3fe87788d7bab9b39bd2d66ff9bcd705358d20b8eed914d3bec1f" data-i18n="weatherFull">完整預報 ↗</a>
+      </div>
+      <div id="weatherRow" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <nav class="sticky top-0 z-30 -mx-4 px-4 bg-sand/92 backdrop-blur-md border-b border-sand-line">
+      <div id="tabs" class="flex overflow-x-auto no-scrollbar"></div>
+    </nav>
+
+    <section id="content" class="pt-6 safe-bottom"></section>
+  </main>
+
+  <script>
+    let lang = 'zh';
+    let active = 0;
+    const gmap = q => String(q).startsWith('http') ? q : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+    const ui = {
+      heroKicker: { zh: 'Penghu · May 2026', en: 'Penghu · May 2026' },
+      heroTitle: { zh: '澎湖<span class="font-display italic text-gold ml-1">五日</span>', en: 'Penghu<span class="font-display italic text-gold ml-2">Trip</span>' },
+      heroDesc: { zh: '四人同行 · 兩段跳島 · 一場花火', en: '4 PAX · 2 island tours · 1 fireworks night' },
+      dateSub: { zh: '三 · 四 · 五 · 六 · 日', en: 'Wed · Thu · Fri · Sat · Sun' },
+      groupSub: { zh: '5天4夜', en: '5 days 4 nights' },
+      hotelSub: { zh: '澎澄 → 喜來登', en: 'Discovery → Four Points' },
+      carSub: { zh: '帝威機場站取車 · 碼頭站還車', en: 'Diwei airport pickup · pier return' },
+      outbound: { zh: '去程', en: 'Outbound' },
+      returnTrip: { zh: '回程', en: 'Return' },
+      weatherTitle: { zh: '每日天氣', en: 'Daily Weather' },
+      weatherNote: { zh: '出海與花火節前請再確認最新預報', en: 'Recheck before boat tours and fireworks' },
+      weatherFull: { zh: '完整預報 ↗', en: 'Full forecast ↗' },
+      map: { zh: '地圖', en: 'Map' },
+      route: { zh: '動線提醒', en: 'Route note' },
+      prep: { zh: '注意事項＋物品', en: 'Notes + Packing' },
+      updated: { zh: '交通順暢更新版', en: 'Route-optimized version' },
+      lowTide: { zh: '奎壁山請依當日潮汐與現場開放調整', en: 'Kuibishan timing depends on tide and local access' }
+    };
+
+    const weather = [
+      { d:'5/13', icon:'☁️', zh:'多雲', en:'Mostly cloudy', temp:'27°/24°', rain:'24%' },
+      { d:'5/14', icon:'🌧️', zh:'陣雨', en:'Showers', temp:'27°/24°', rain:'56%' },
+      { d:'5/15', icon:'🌧️', zh:'雨', en:'Rain', temp:'27°/24°', rain:'62%' },
+      { d:'5/16', icon:'⛅', zh:'局部多雲', en:'Partly cloudy', temp:'27°/24°', rain:'24%' },
+      { d:'5/17', icon:'⛅', zh:'局部多雲', en:'Partly cloudy', temp:'28°/24°', rain:'20%' }
+    ];
+
+    const days = [
+      {
+        num:'01', date:{zh:'5/13（三）', en:'May 13 Wed'}, tag:{zh:'抵澎＋雙島', en:'Arrival + Islands'},
+        title:{zh:'抵澎 · 市區初探 · 金色雙島', en:'Arrival · Old Town · Golden Twin Islands'},
+        route:{zh:'機場接送 → 臺中機場 → 馬公機場 → 帝威租車行機場站取車 → 澎澄 → 市區步行 → 南海遊客中心 → 金色雙島。', en:'Airport transfer → Taichung Airport → Magong Airport → pick up rental car at Diwei Airport Station → Discovery Hotel → Old Town walk → South Sea Visitor Center → island tour.'},
+        events:[
+          {t:'08:00', k:'car', zh:'機場接送出發', en:'Airport transfer departs', subZh:'前往臺中機場 RMQ', subEn:'Transfer to Taichung Airport RMQ'},
+          {t:'10:25', k:'fly', zh:'臺中 RMQ 起飛', en:'Depart Taichung RMQ', subZh:'B7-8637', subEn:'B7-8637'},
+          {t:'11:10', k:'fly', zh:'抵達馬公機場', en:'Arrive at Magong Airport', subZh:'抵達後取行李', subEn:'Collect luggage after arrival', map:'Magong Airport Penghu'},
+          {t:'11:25', k:'car', zh:'帝威租車行（機場站）取車', en:'Pick up rental car at Diwei Car Rental Airport Station', subZh:'確認車況、油量與 5/15 碼頭站還車資訊', subEn:'Check car condition, fuel level, and 5/15 pier-station return details', map:'https://maps.app.goo.gl/AaawVmYGJUth2Ho1A?g_st=ic'},
+          {t:'11:50', k:'hotel', zh:'澎澄飯店寄放行李', en:'Drop bags at Discovery Hotel', subZh:'南海遊客中心就在飯店旁', subEn:'Steps from the South Sea Visitor Center', map:'Discovery Hotel Penghu'},
+          {t:'12:15', k:'food', zh:'午餐：廟埕排骨酥麵 / 鮪魚哥生魚片', en:'Lunch: Miaodian Pork Rib Noodles / Tuna Brother Sashimi', subZh:'下午要搭船，建議吃輕一點', subEn:'Keep it light before the boat', maps:[{label:{zh:'廟埕',en:'Miaodian'}, q:'廟埕排骨酥麵 澎湖'}, {label:{zh:'鮪魚哥',en:'Tuna Brother'}, q:'https://maps.app.goo.gl/xprQCaLiiDFkg6Q97'}]},
+          {t:'13:00', k:'walk', zh:'中央老街 · 天后宮 · 四眼井', en:'Central Old Street · Penghu Tianhou Temple · Four-Eyed Well', subZh:'市區步行，不排篤行十村以免太趕', subEn:'Walkable Old Town route; skip Duxingshi Village if short on time', map:'澎湖中央老街 天后宮 四眼井'},
+          {t:'14:00', k:'boat', zh:'南海遊客中心報到', en:'Check in at South Sea Visitor Center', subZh:'金色雙島行程，提前 30 分鐘到櫃台', subEn:'Arrive 30 minutes early for the tour', map:'澎湖南海遊客中心'},
+          {t:'14:30', k:'boat', zh:'金色雙島：虎井嶼＋桶盤嶼', en:'Golden Twin Islands: Hujing Island + Tongpan Island', subZh:'Klook 行程，請提早訂', subEn:'Book via Klook in advance', map:'虎井嶼 桶盤嶼'},
+          {t:'17:30', k:'hotel', zh:'回南海遊客中心，步行回飯店 Check-in', en:'Return to the visitor center, walk back and check in', subZh:'先休息整理', subEn:'Freshen up before dinner'},
+          {t:'19:00', k:'food', zh:'晚餐：吹蚵仔海鮮＆小管麵線 / 來福海鮮', en:'Dinner: Chui Oyster Seafood & Squid Noodles / Lai Fu Seafood', subZh:'來福海鮮熱門，建議提前訂位 06-926-2249', subEn:'Lai Fu is popular; call ahead if choosing it', maps:[{label:{zh:'吹蚵仔',en:'Chui Oyster'}, q:'https://maps.app.goo.gl/QtiuDWBHvrAV2VFm9'}, {label:{zh:'來福',en:'Lai Fu'}, q:'來福海鮮 澎湖'}]},
+          {t:'21:00', k:'night', zh:'消夜或篤行十村夜間散步', en:'Late-night snack or Duxingshi Village walk', subZh:'依體力決定', subEn:'Optional depending on energy', map:'篤行十村 澎湖'}
+        ]
+      },
+      {
+        num:'02', date:{zh:'5/14（四）', en:'May 14 Thu'}, tag:{zh:'花火節', en:'Fireworks'},
+        title:{zh:'景點選遊 · 伴手禮 · 花火節', en:'Sightseeing · Souvenirs · Fireworks'},
+        route:{zh:'今天 15:30 前回市區停妥車，之後以步行或接駁為主。伴手禮安排在下午採買，時間較從容。', en:'Park in town by 15:30. Use walking or shuttle afterward. Souvenir shopping is scheduled in the afternoon for a more relaxed pace.'},
+        events:[
+          {t:'08:00', k:'food', zh:'飯店早餐', en:'Hotel breakfast', subZh:'今天晚上花火節，早上不要太趕', subEn:'Keep the morning relaxed'},
+          {t:'09:00', k:'walk', zh:'上午景點二選一', en:'Choose one morning route', subZh:'A 西線輕量版：通梁古榕＋跨海大橋｜B 市區輕鬆版：外婆餅店＋老街補逛', subEn:'A Light west route: Tongliang Great Banyan + Penghu Great Bridge｜B Town route: Grandma’s Cake Shop + Old Town', map:'通梁古榕 跨海大橋 澎湖'},
+          {t:'12:00', k:'food', zh:'午餐：二姊聚落 / 碳頭刀削麵', en:'Lunch: Erjie Bistro / Carbon Knife-cut Noodles', subZh:'都在市區，方便回飯店休息', subEn:'Both are in town and easy for a break', map:'二姊聚落 澎湖'},
+          {t:'13:30', k:'coffee', zh:'下午茶與休息', en:'Coffee break and rest', subZh:'蒙地卡羅咖啡館 / 福台排骨麵', subEn:'Monte Carlo Café / Futai Pork Rib Noodles', maps:[{label:{zh:'蒙地卡羅',en:'Monte Carlo'}, q:'蒙地卡羅咖啡館 澎湖'}, {label:{zh:'福台排骨麵',en:'Futai'}, q:'https://maps.app.goo.gl/hD72YbNvdM3sUNFc7'}]},
+          {t:'14:30', k:'shop', zh:'伴手禮採購', en:'Souvenir shopping', subZh:'外婆餅店、郵局菜脯餅、龍達牛軋糖等，今天先買', subEn:'Grandma’s Cake Shop, preserved-radish crackers, Longda Nougat, etc.', map:'外婆餅店 澎湖'},
+          {t:'15:30', k:'car', zh:'返回市區停妥車輛', en:'Return to town and park the car', subZh:'停好後不要再開車', subEn:'Do not drive again after parking'},
+          {t:'18:00', k:'food', zh:'晚餐快速解決', en:'Quick dinner', subZh:'馬路益燒肉飯 / 澎湖漁港麵店', subEn:'Fast local options before the show', maps:[{label:{zh:'馬路益',en:'Ma Lu Yi'}, q:'https://maps.app.goo.gl/whNEde5kU9KeiFxf8'}, {label:{zh:'漁港麵店',en:'Fishing Port Noodles'}, q:'https://maps.app.goo.gl/nH6mLpmR6ztNWDSJ8'}]},
+          {t:'19:00', k:'shuttle', zh:'搭免費接駁前往觀音亭卡位', en:'Take the free shuttle to Guanyin Pavilion', subZh:'從南海遊客中心附近搭乘最方便', subEn:'Most convenient from near the South Sea Visitor Center', map:'觀音亭 澎湖'},
+          {t:'21:00', k:'star', zh:'澎湖花火節：煙火＋無人機秀', en:'Penghu Ocean Fireworks Festival', subZh:'觀音亭園區，注意人潮與回程排隊', subEn:'At Guanyin Pavilion; expect crowds after the show', map:'澎湖花火節 觀音亭'},
+          {t:'22:00', k:'hotel', zh:'接駁或步行返回飯店', en:'Shuttle or walk back to hotel', subZh:'視人潮與體力決定', subEn:'Choose based on crowd level and energy'}
+        ]
+      },
+      {
+        num:'03', date:{zh:'5/15（五）', en:'May 15 Fri'}, tag:{zh:'南線＋分海', en:'South Route + Sea Parting'},
+        title:{zh:'本島南線 · 分支活動 · 風櫃洞 · 奎壁山', en:'South Route · Split Activity · Fenggui · Kuibishan'},
+        route:{zh:'澎澄退房 → 喜來登放行李 → 鎖港/山水 → 南邊午餐 → 風櫃洞 → 奎壁山 → 帝威租車行碼頭站還車 → 喜來登。', en:'Discovery check-out → drop bags at Four Points → Suogang/Shanshui → lunch in the south → Fenggui → Kuibishan → return car at Diwei Pier Station → Four Points.'},
+        events:[
+          {t:'07:30', k:'food', zh:'澎澄飯店早餐', en:'Breakfast at Discovery Hotel', subZh:'今天早點吃', subEn:'Start early'},
+          {t:'08:30', k:'hotel', zh:'澎澄 Check-out', en:'Check out from Discovery Hotel', subZh:'整理行李', subEn:'Pack and check out'},
+          {t:'08:40', k:'hotel', zh:'開車到喜來登放行李', en:'Drive to Four Points and drop bags', subZh:'兩飯店很近，但有行李開車較方便', subEn:'The hotels are close, but driving is easier with luggage', map:'Four Points by Sheraton Penghu'},
+          {t:'09:00', k:'car', zh:'出發前往鎖港', en:'Drive to Suogang', subZh:'浮潛組與非浮潛組分支', subEn:'Split into snorkeling and non-snorkeling groups', map:'鎖港 澎湖'},
+          {t:'09:30', k:'walk', zh:'非浮潛組：鎖港、紫微宮、南北石塔、山水沙灘', en:'Non-snorkeling group: Suogang, Ziwei Temple, Stone Towers, Shanshui Beach', subZh:'12:15 前回波賽頓集合', subEn:'Return to Poseidon by 12:15', map:'山水沙灘 澎湖'},
+          {t:'10:30', k:'boat', zh:'浮潛組：波賽頓海底郵筒浮潛', en:'Snorkeling group: Poseidon Underwater Mailbox Snorkeling', subZh:'集合地：波賽頓海洋運動俱樂部；10:30 報到，12:30 結束；需提前預約', subEn:'Meet at Poseidon Marine Sports Club; check in at 10:30, ends at 12:30; booking required', map:'https://maps.app.goo.gl/uiTnvFzqub4MTwXV8'},
+          {t:'12:30', k:'meet', zh:'全員於波賽頓海洋運動俱樂部集合', en:'Meet at Poseidon Marine Sports Club', subZh:'集合後於南邊簡單午餐', subEn:'Have a simple lunch nearby in the south area', map:'https://maps.app.goo.gl/uiTnvFzqub4MTwXV8'},
+          {t:'12:45', k:'food', zh:'南邊簡單午餐', en:'Simple lunch in the south', subZh:'鎖港、山水、風櫃附近簡單吃', subEn:'Eat around Suogang, Shanshui, or Fenggui'},
+          {t:'13:45', k:'car', zh:'前往風櫃洞', en:'Drive to Fenggui Blowholes', subZh:'從南邊順路過去', subEn:'On the way from the south route', map:'風櫃洞 澎湖'},
+          {t:'14:15', k:'walk', zh:'風櫃洞', en:'Fenggui Blowholes', subZh:'停留 30–40 分鐘即可', subEn:'Stay 30–40 minutes'},
+          {t:'15:00', k:'car', zh:'前往奎壁山', en:'Drive to Kuibishan', subZh:'抓 35–40 分鐘比較安全', subEn:'Allow 35–40 minutes', map:'奎壁山摩西分海 澎湖'},
+          {t:'15:50', k:'star', zh:'奎壁山摩西分海', en:'Kuibishan Moses Sea Parting', subZh:'先抓 15:30–18:30；請依當日潮汐與現場開放調整', subEn:'Tentatively 15:30–18:30; confirm tide and access on the day', map:'奎壁山摩西分海'},
+          {t:'17:20', k:'car', zh:'返回馬公市區 / 加油', en:'Return to Magong town / refuel', subZh:'加油後前往帝威租車行碼頭站', subEn:'Refuel, then head to Diwei Car Rental Pier Station'},
+          {t:'18:00', k:'car', zh:'帝威租車行（碼頭站）還車', en:'Return rental car at Diwei Car Rental Pier Station', subZh:'建議 18:00–18:30 完成；最晚 20:00', subEn:'Aim for 18:00–18:30; latest 20:00', map:'https://maps.app.goo.gl/SMYBLjtEHCiQVJTb7?g_st=ic'},
+          {t:'18:30', k:'hotel', zh:'喜來登 Check-in、休息盥洗', en:'Check in at Four Points, freshen up', subZh:'今天行程較滿，先休息', subEn:'Rest before dinner'},
+          {t:'19:30', k:'food', zh:'晚餐：珍海味活海鮮 / 富國海鮮', en:'Dinner: Zhen Hai Wei Live Seafood / Fuguo Seafood', subZh:'珍海味建議提前訂位', subEn:'Reserve Zhen Hai Wei in advance', map:'珍海味活海鮮 澎湖'}
+        ]
+      },
+      {
+        num:'04', date:{zh:'5/16（六）', en:'May 16 Sat'}, tag:{zh:'南方四島', en:'South Islands'},
+        title:{zh:'全天跳島 · 藍洞＋南方四島＋七美', en:'Full-day Island Hopping · Blue Cave + Qimei'},
+        route:{zh:'喜來登 → 南海遊客中心 → 全天跳島 → 回喜來登。船上零食與飲水請前一晚準備好。', en:'Four Points → South Sea Visitor Center → full-day tour → back to Four Points. Prepare snacks and water the night before.'},
+        events:[
+          {t:'前晚', k:'prep', zh:'準備船上零食與飲水', en:'Prepare boat snacks and water the night before', subZh:'麵包、餅乾、電解質飲料、暈船藥', subEn:'Bread, snacks, electrolyte drink, motion-sickness medicine'},
+          {t:'06:15', k:'food', zh:'飯店早餐', en:'Hotel breakfast', subZh:'快速吃，不要排太滿', subEn:'Eat quickly and keep it simple'},
+          {t:'06:50', k:'walk', zh:'步行至南海遊客中心', en:'Walk to South Sea Visitor Center', subZh:'直接前往報到', subEn:'Go directly for check-in', map:'澎湖南海遊客中心'},
+          {t:'07:00', k:'boat', zh:'南海遊客中心報到', en:'Check in at South Sea Visitor Center', subZh:'暈船藥、防曬、帽子、防水袋', subEn:'Motion-sickness meds, sunscreen, hat, dry bag'},
+          {t:'07:30', k:'boat', zh:'藍洞＋南方四島＋七美一日遊', en:'Blue Cave + South Islands + Qimei full-day tour', subZh:'Klook 行程，請提早訂', subEn:'Book via Klook in advance'},
+          {t:'09:00', k:'walk', zh:'東吉嶼登島', en:'Dongji Island landing', subZh:'約 70 分鐘，燈塔、古厝步行', subEn:'About 70 minutes; lighthouse and old houses', map:'東吉嶼 澎湖'},
+          {t:'10:30', k:'boat', zh:'西吉藍洞巡航', en:'Xiji Blue Cave cruise', subZh:'船上觀賞藍洞與周邊島嶼', subEn:'View the Blue Cave and nearby islets from the boat', map:'西吉藍洞 澎湖'},
+          {t:'11:30', k:'walk', zh:'七美島登島，午餐自理', en:'Qimei Island landing, lunch on your own', subZh:'約 3 小時，雙心石滬、望夫石、七美人塚', subEn:'About 3 hours; Twin-Heart Stone Weir, Wangfu Stone, Qimei sites', map:'七美島 雙心石滬'},
+          {t:'16:00', k:'boat', zh:'回到南海遊客中心', en:'Return to South Sea Visitor Center', subZh:'步行回飯店', subEn:'Walk back to hotel'},
+          {t:'17:00', k:'hotel', zh:'飯店休息盥洗', en:'Rest and freshen up at hotel', subZh:'今天體力消耗大', subEn:'Long day on the water'},
+          {t:'18:30', k:'food', zh:'晚餐：澎湖享燒烤', en:'Dinner: Penghu Enjoy BBQ', subZh:'請提前確認營業與是否收現金', subEn:'Confirm hours and cash policy', map:'澎湖享燒烤 Enjoy BBQ'},
+          {t:'20:30', k:'night', zh:'消夜可選：東東大腸香腸 / 藍媽媽仙草', en:'Optional late snack: Dongdong sausage / Lan Mama grass jelly', subZh:'看體力決定', subEn:'Optional depending on energy', maps:[{label:{zh:'東東',en:'Dongdong'}, q:'https://maps.app.goo.gl/DaUscqpfXx5uVQ1v7'}, {label:{zh:'藍媽媽',en:'Lan Mama'}, q:'藍媽媽仙草 澎湖'}]}
+        ]
+      },
+      {
+        num:'05', date:{zh:'5/17（日）', en:'May 17 Sun'}, tag:{zh:'返程', en:'Return'},
+        title:{zh:'早安澎湖 · 回程', en:'Last Morning · Fly Home'},
+        route:{zh:'喜來登 → 馬公機場。已將出發時間提前到 07:15–07:20，比原本 07:30 更穩。', en:'Four Points → Magong Airport. Departure moved earlier to 07:15–07:20 for a safer buffer.'},
+        events:[
+          {t:'06:30', k:'food', zh:'飯店早餐', en:'Hotel breakfast', subZh:'簡單吃', subEn:'Keep it simple'},
+          {t:'07:10', k:'hotel', zh:'退房', en:'Check out', subZh:'前一晚先整理好行李', subEn:'Pack the night before'},
+          {t:'07:15', k:'car', zh:'搭飯店接駁或計程車赴機場', en:'Take hotel shuttle or taxi to airport', subZh:'建議前一天請飯店安排', subEn:'Ask the hotel to arrange it the night before', map:'Four Points by Sheraton Penghu to Magong Airport'},
+          {t:'07:40', k:'fly', zh:'抵達馬公機場', en:'Arrive at Magong Airport', subZh:'預留報到時間', subEn:'Buffer for check-in', map:'Magong Airport Penghu'},
+          {t:'08:00', k:'fly', zh:'完成報到', en:'Complete check-in', subZh:'B7-8602', subEn:'B7-8602'},
+          {t:'08:55', k:'fly', zh:'起飛：澎湖 MZG → 臺北 TSA', en:'Depart: Penghu MZG → Taipei TSA', subZh:'B7-8602', subEn:'B7-8602'},
+          {t:'09:45', k:'star', zh:'抵達松山機場', en:'Arrive at Taipei Songshan Airport', subZh:'旅程結束', subEn:'Trip complete', map:'Taipei Songshan Airport'}
+        ]
+      }
+    ];
+
+    const prepNotes = [
+      {icon:'🎟️', zh:'Klook 訂票請提前完成：5/13 金色雙島、5/16 藍洞＋南方四島＋七美。出發前一天再次確認集合時間與碼頭。', en:'Book Klook tours in advance: 5/13 Golden Twin Islands and 5/16 Blue Cave + South Islands + Qimei. Reconfirm meeting time and pier the day before.'},
+      {icon:'🚗', zh:'租車為 5/13 帝威租車行機場站取車、5/15 帝威租車行碼頭站還車。Day 2 花火節當天 15:30 前停好車，之後以步行或接駁為主。', en:'Rental car: pick up at Diwei Car Rental Airport Station on 5/13 and return at Diwei Car Rental Pier Station on 5/15. On fireworks day, park before 15:30 and use walking or shuttle afterward.'},
+      {icon:'🌊', zh:'5/15 奎壁山摩西分海需依當日潮汐與現場開放調整；5/16 全天跳島若海象不佳，優先依船公司通知。', en:'Kuibishan sea-parting on 5/15 depends on the day’s tide and access. For the 5/16 full-day boat tour, follow the operator’s weather/sea condition notice.'},
+      {icon:'🎆', zh:'花火節建議 19:00 前出發前往觀音亭；回程接駁可能排隊，若體力可接受可步行回澎澄。', en:'For fireworks night, leave for Guanyin Pavilion before 19:00. Return shuttles may queue; walking back to Discovery Hotel is an option if everyone has energy.'},
+      {icon:'🍽️', zh:'熱門餐廳建議提前訂位：來福海鮮、珍海味活海鮮。Day 4 七美午餐選擇有限，請自備零食。', en:'Reserve popular restaurants early: Lai Fu Seafood and Zhen Hai Wei Live Seafood. Lunch options on Qimei are limited, so bring snacks.'},
+      {icon:'🧳', zh:'Day 5 早班機請前一晚整理好行李，並請飯店先安排 07:15–07:20 接駁或計程車。', en:'For the early flight on Day 5, pack the night before and ask the hotel to arrange a 07:15–07:20 shuttle or taxi.'}
+    ];
+
+    const packingGroups = [
+      {
+        zh:'證件 / 金錢 / 票券', en:'Documents / Money / Tickets',
+        items:[
+          {zh:'身分證 / 健保卡', en:'ID card / health insurance card'},
+          {zh:'機票與訂房資訊截圖', en:'Flight and hotel booking screenshots'},
+          {zh:'Klook 憑證截圖或離線保存', en:'Klook vouchers saved offline'},
+          {zh:'現金：小吃、計程車、部分餐廳備用', en:'Cash for stalls, taxis, and some restaurants'},
+          {zh:'信用卡 / 行動支付', en:'Credit card / mobile payment'}
+        ]
+      },
+      {
+        zh:'出海 / 防曬', en:'Boat Tours / Sun Protection',
+        items:[
+          {zh:'暈船藥：Day 1、Day 4 搭船前服用', en:'Motion-sickness medicine for Day 1 and Day 4'},
+          {zh:'防曬 SPF50+，可補擦', en:'SPF50+ sunscreen, reapply during the day'},
+          {zh:'帽子 / 太陽眼鏡', en:'Hat / sunglasses'},
+          {zh:'薄外套：船上風大', en:'Light jacket for windy boat rides'},
+          {zh:'防水袋 / 夾鏈袋', en:'Waterproof pouch / zip bags'},
+          {zh:'行動電源', en:'Power bank'}
+        ]
+      },
+      {
+        zh:'浮潛 / 沙灘', en:'Snorkeling / Beach',
+        items:[
+          {zh:'泳衣 / 防磨衣 / 替換衣物', en:'Swimwear / rash guard / change of clothes'},
+          {zh:'拖鞋或防滑涼鞋', en:'Flip-flops or non-slip sandals'},
+          {zh:'毛巾', en:'Towel'},
+          {zh:'濕紙巾 / 衛生紙', en:'Wet wipes / tissues'},
+          {zh:'塑膠袋：裝濕衣物', en:'Plastic bag for wet clothes'}
+        ]
+      },
+      {
+        zh:'Day 4 全天跳島補給', en:'Day 4 Full-Day Island-Hopping Supplies',
+        items:[
+          {zh:'前一晚先買好麵包 / 餅乾 / 能量棒', en:'Buy bread, crackers, or energy bars the night before'},
+          {zh:'足夠飲水 / 電解質飲料', en:'Enough water / electrolyte drink'},
+          {zh:'簡易垃圾袋', en:'Small trash bag'},
+          {zh:'必要藥品：腸胃藥、止痛藥、OK 繃', en:'Basic medicine: stomach meds, painkiller, bandages'}
+        ]
+      }
+    ];
+
+
+    const colors = { food:'bg-coral', fly:'bg-ocean', hotel:'bg-ink', boat:'bg-ocean', walk:'bg-white border-2 border-ocean', coffee:'bg-gold', shop:'bg-gold', car:'bg-ink', shuttle:'bg-ocean', star:'bg-gold', night:'bg-coral', prep:'bg-gold', meet:'bg-ink' };
+    const tagText = { food:{zh:'餐',en:'Eat'}, fly:{zh:'飛',en:'Fly'}, hotel:{zh:'宿',en:'Stay'}, boat:{zh:'船',en:'Boat'}, car:{zh:'車',en:'Drive'}, star:{zh:'★',en:'★'}, shop:{zh:'買',en:'Shop'}, prep:{zh:'備',en:'Prep'} };
+
+    function applyLang(){
+      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = ui[el.dataset.i18n][lang]);
+      document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = ui[el.dataset.i18nHtml][lang]);
+      document.documentElement.lang = lang === 'zh' ? 'zh-TW' : 'en';
+      document.getElementById('langBtn').textContent = lang === 'zh' ? 'EN' : '中';
+    }
+
+    function renderWeather(){
+      const box = document.getElementById('weatherRow');
+      box.innerHTML = weather.map((w,i)=>`
+        <button onclick="setActive(${i})" class="shrink-0 w-[84px] rounded-2xl border ${active===i?'border-ocean bg-ocean-soft':'border-sand-line bg-sand'} p-2.5 text-center active:scale-[0.98]">
+          <div class="font-mono text-xs font-bold text-ink/60">${w.d}</div>
+          <div class="text-2xl my-1">${w.icon}</div>
+          <div class="font-bold text-xs">${w.temp}</div>
+          <div class="text-[0.65rem] text-ink/45 mt-1">${w[lang]} · ${w.rain}</div>
+        </button>`).join('');
+    }
+
+    function renderTabs(){
+      const tabs = document.getElementById('tabs');
+      tabs.innerHTML = days.map((d,i)=>`
+        <button onclick="setActive(${i})" class="relative shrink-0 px-4 py-3 text-left ${active===i?'text-ocean-deep':'text-ink/45'}">
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-display italic text-3xl leading-none">${d.num}</span>
+            <span class="font-bold text-xs tracking-widest whitespace-nowrap">${d.date[lang]}</span>
+          </div>
+          <div class="text-[0.65rem] mt-1 whitespace-nowrap">${d.tag[lang]}</div>
+          ${active===i?'<div class="absolute bottom-0 left-3 right-3 h-[3px] bg-ocean rounded-t"></div>':''}
+        </button>`).join('') + `
+        <button onclick="setActive(-1)" class="relative shrink-0 ml-auto px-4 py-3 ${active===-1?'text-ocean-deep':'text-ink/45'}">
+          <div class="font-bold text-sm tracking-widest whitespace-nowrap">${ui.prep[lang]}</div>
+          <div class="text-[0.65rem] mt-1">${lang==='zh'?'出發前確認':'Before you go'}</div>
+          ${active===-1?'<div class="absolute bottom-0 left-3 right-3 h-[3px] bg-ocean rounded-t"></div>':''}
+        </button>`;
+    }
+
+    function renderDay(){
+      const content = document.getElementById('content');
+      if(active === -1){
+        content.innerHTML = `
+          <div class="fade-in">
+            <div class="mb-6">
+              <div class="font-mono text-xs text-ink/40 uppercase tracking-[.2em]">Before you go</div>
+              <h2 class="text-3xl font-black mt-1 text-ocean-deep">${ui.prep[lang]}</h2>
+              <p class="text-sm text-ink/55 mt-2 leading-relaxed">${lang==='zh'?'把出發前最容易漏掉的交通、天氣、票券與裝備集中在這裡。可直接在手機上勾選。':'Key transport, weather, booking, and packing reminders are grouped here. Check items directly on your phone.'}</p>
             </div>
-        </div>
 
-        <!-- 4. Timeline Content -->
-        <div id="content-container" class="min-h-[400px]">
-            <!-- Rendered via JS -->
-        </div>
+            <div class="rounded-3xl bg-ocean-soft border border-ocean/10 p-5 mb-6">
+              <div class="flex items-center gap-2 mb-3"><span class="text-xl">⚠️</span><h3 class="font-black text-xl text-ocean-deep">${lang==='zh'?'行前注意事項':'Pre-trip Notes'}</h3></div>
+              <div class="space-y-3">${prepNotes.map(n=>`
+                <div class="flex gap-3 rounded-2xl bg-white/70 border border-white p-3">
+                  <div class="text-xl leading-none pt-0.5">${n.icon}</div>
+                  <div class="text-sm leading-relaxed font-medium text-ink/75">${n[lang]}</div>
+                </div>`).join('')}</div>
+            </div>
 
-    </main>
+            <div class="space-y-5 mb-8">${packingGroups.map(group=>`
+              <section class="rounded-3xl bg-white border border-sand-line shadow-sm overflow-hidden">
+                <div class="px-5 py-4 bg-sand border-b border-sand-line">
+                  <h3 class="font-black text-lg text-ocean-deep">${group[lang]}</h3>
+                </div>
+                <div class="divide-y divide-sand-line/70">${group.items.map(item=>`
+                  <label class="flex gap-3 p-4 active:bg-ocean-soft/60">
+                    <input type="checkbox" class="mt-0.5 h-5 w-5 accent-ocean shrink-0">
+                    <span class="font-bold leading-relaxed text-sm">${item[lang]}</span>
+                  </label>`).join('')}</div>
+              </section>`).join('')}</div>
+          </div>`;
+        return;
+      }
+      const d = days[active];
+      const w = weather[active];
+      content.innerHTML = `
+        <article class="fade-in">
+          <div class="mb-6 pl-1">
+            <div class="font-mono text-xs text-ink/40 uppercase tracking-[.2em]">Day ${d.num} · ${d.date[lang]}</div>
+            <div class="flex gap-3 mt-2 items-start">
+              <div class="font-display italic text-[4.5rem] leading-[.8] text-ocean-deep">${d.num}</div>
+              <div class="pt-1">
+                <h2 class="text-2xl font-black leading-tight">${d.title[lang]}</h2>
+                <div class="mt-2 inline-flex items-center gap-2 rounded-full bg-ocean-light px-3 py-1 text-xs font-bold text-ocean-deep">${w.icon} ${w[lang]} · ${w.temp} · ${lang==='zh'?'降雨':'Rain'} ${w.rain}</div>
+              </div>
+            </div>
+          </div>
 
-    <!-- App Logic & i18n Data -->
-    <script>
-        // --- State ---
-        let currentLang = 'zh'; // 'zh' or 'en'
-        let activeTabIndex = 0; // 預設顯示 Day 1 (index 0)
+          <div class="rounded-3xl bg-ocean-soft border border-ocean/10 p-4 mb-7">
+            <div class="text-xs font-bold tracking-widest text-ocean-deep mb-1">${ui.route[lang]}</div>
+            <p class="text-sm leading-relaxed text-ink/70">${d.route[lang]}</p>
+            ${active===2?`<p class="mt-2 text-xs font-bold text-coral">${ui.lowTide[lang]}</p>`:''}
+          </div>
 
-        // --- Dictionaries & Data ---
-        const uiText = {
-            heroTitle: { zh: '澎湖<span class="text-gold font-playfair italic pr-2">五日</span>', en: 'Penghu<span class="text-gold font-playfair italic pr-2 ml-2">Trip</span>' },
-            heroDesc: { zh: '四人同行 · 兩段跳島 · 一場花火', en: '4 PAX · 2 Hops · 1 Fireworks Show' },
-            statDays: { zh: '三 · 四 · 五 · 六 · 日', en: 'Wed · Thu · Fri · Sat · Sun' },
-            statNights: { zh: '5天4夜', en: '5 Days 4 Nights' },
-            statHops: { zh: '雙島 · 七美', en: 'Twin Isl. · Qimei' },
-            statSpecial: { zh: '花火 · 摩西', en: 'Fireworks · Sea' },
-            statSpecialSub: { zh: '煙火 · 退潮分海', en: 'Fest · Sea Parting' },
-            flightOut: { zh: '去程', en: 'Outbound' },
-            flightIn: { zh: '回程', en: 'Return' },
-            weatherTitle: { zh: '澎湖 7 日天氣 · 中央氣象署', en: '7-Day Forecast · CWA' },
-            weatherLink: { zh: '完整預報 ↗', en: 'Full ↗' },
-            tabChecklist: { zh: '清單', en: 'List' },
-            uiDay: { zh: 'Day ', en: 'Day ' },
-            tagMap: { zh: '📍地圖', en: '📍Map' }
-        };
+          <div class="ml-1">${d.events.map((e,idx)=>eventHtml(e, idx===d.events.length-1)).join('')}</div>
+        </article>`;
+    }
 
-        const itineraryData = [
-            {
-                id: "day1", num: "01", dateStr: { zh: "5/13 三", en: "May 13 Wed" },
-                headerTitle: { zh: "抵澎 · 市區初探 · 金色雙島", en: "Arrival · Old Town · Islands" },
-                tag: { zh: "雙島", en: "Islands" },
-                events: [
-                    { time: "11:10", title: { zh: "抵達馬公機場，取租車", en: "Land at Magong Airport, pick up car" }, subtitle: { zh: "事先預訂好", en: "Pre-booked in advance" }, ui: { dot: 'navy', tag: { zh:'飛', en:'Fly'}, tagColor: 'bg-gray-200 text-gray-700' } },
-                    { time: "11:45", title: { zh: "澎澄飯店寄放行李", en: "Drop bags at Discovery Hotel" }, subtitle: { zh: "南海遊客中心就在飯店旁", en: "Steps from Visitor Center" }, ui: { dot: 'black', map: true, tag: { zh:'宿', en:'Stay'}, tagColor: 'bg-gray-200 text-gray-700' } },
-                    { time: "12:15", title: { zh: "午餐：廟埕排骨酥麵 / 鮪魚哥", en: "Lunch: Miaodian or Tuna Brother" }, subtitle: { zh: "輕食，下午要出海", en: "Keep it light before sailing" }, ui: { dot: 'rust', tag: { zh:'餐', en:'Eat'}, tagColor: 'bg-red-100 text-red-600' } },
-                    { time: "13:00", title: { zh: "市區古蹟步行", en: "Old Town Walking Tour" }, subtitle: { zh: "中央老街 · 天后宮 · 四眼井", en: "Central Old Street · Tianhou Temple" }, ui: { dot: 'hollow-blue' } },
-                    { time: "14:30", title: { zh: "🚢 金色雙島 (虎井嶼＋桶盤嶼)", en: "🚢 Golden Twin Islands" }, subtitle: { zh: "Klook 預訂，請提早到南海遊客中心報到", en: "Book via Klook, arrive early at Visitor Center" }, ui: { dot: 'navy' } },
-                    { time: "17:30", title: { zh: "步行回飯店 Check-in", en: "Walk to hotel, Check-in" }, ui: { dot: 'black' } },
-                    { time: "19:00", title: { zh: "晚餐：來福海鮮 / 吹蚵仔海鮮", en: "Dinner: Lai Fu or Blowing Oyster" }, subtitle: { zh: "來福為30年老店，建議提前電話訂位", en: "Lai Fu is popular, call ahead" }, ui: { dot: 'rust', tag: { zh:'餐', en:'Eat'}, tagColor: 'bg-red-100 text-red-600' } },
-                    { time: "21:00", title: { zh: "消夜：關帝廟香腸 / 東東大腸香腸", en: "Late night: Local Sausage" }, ui: { dot: 'gold' } }
-                ]
-            },
-            {
-                id: "day2", num: "02", dateStr: { zh: "5/14 四", en: "May 14 Thu" },
-                headerTitle: { zh: "景點選遊 · 花火節", en: "Sightseeing · Fireworks" },
-                tag: { zh: "花火", en: "Fireworks" },
-                events: [
-                    { time: "08:00", title: { zh: "早餐：市區燒餅隨興選", en: "Breakfast: Local Flatbreads" }, subtitle: { zh: "老張 / 郵局口 / 鐘記", en: "Lao Zhang / Post Office / Zhong Ji" }, ui: { dot: 'rust', tag: { zh:'餐', en:'Eat'}, tagColor: 'bg-red-100 text-red-600' } },
-                    { time: "09:00", title: { zh: "上午景點二選一", en: "Morning Activity" }, subtitle: { zh: "西線：通梁古榕＋跨海大橋 (需3-4hr) \n市區：外婆餅店掃貨 (保留體力)", en: "West Route: Great Bridge (3-4hr)\nTown: Grandma's Cake Shop" }, ui: { dot: 'hollow-blue', map: true } },
-                    { time: "12:00", title: { zh: "午餐：二姊聚落 / 碳頭刀削麵", en: "Lunch: Erjie Bistro or Charcoal Noodles" }, subtitle: { zh: "二姊聚落人氣高可能需候位", en: "Erjie is popular, expect a wait" }, ui: { dot: 'rust' } },
-                    { time: "13:30", title: { zh: "下午茶，回飯店養精蓄銳", en: "Afternoon break & Rest" }, subtitle: { zh: "蒙地卡羅咖啡館 / 廟埕身份地", en: "Monte Carlo Café or Miaodian" }, ui: { dot: 'hollow-blue' } },
-                    { time: "15:00", title: { zh: "返回市區停妥車輛", en: "Park car in town early" }, subtitle: { zh: "花火節有交通管制，提早停好", en: "Roads get restricted for fireworks" }, ui: { dot: 'black' } },
-                    { time: "18:00", title: { zh: "晚餐快速解決", en: "Quick Dinner" }, subtitle: { zh: "馬路邊燒肉飯 / 澎湖漁港麵店", en: "Roadside BBQ Rice or Noodles" }, ui: { dot: 'rust' } },
-                    { time: "19:00", title: { zh: "搭免費接駁前往觀音亭卡位", en: "Shuttle to Guanyin Pavilion" }, subtitle: { zh: "19:00 起每 15 分一班", en: "Runs every 15 mins" }, ui: { dot: 'navy', map: true } },
-                    { time: "21:00", title: { zh: "🎇 澎湖花火節：煙火＋無人機秀", en: "🎇 Ocean Fireworks Festival" }, subtitle: { zh: "觀音亭園區，七龍珠Z主題", en: "Dragon Ball Z Theme Drone Show" }, ui: { dot: 'gold', tag: { zh:'★', en:'★'}, tagColor: 'bg-yellow-100 text-yellow-700' } },
-                    { time: "22:00", title: { zh: "搭接駁返回飯店", en: "Shuttle back to hotel" }, ui: { dot: 'black' } }
-                ]
-            },
-            {
-                id: "day3", num: "03", dateStr: { zh: "5/15 五", en: "May 15 Fri" },
-                headerTitle: { zh: "本島東線 · 換飯店", en: "East Coast · Hotel Switch" },
-                tag: { zh: "分海", en: "Sea Parting" },
-                events: [
-                    { time: "07:30", title: { zh: "澎澄退房，至喜來登放行李", en: "Check out, bags to Sheraton" }, subtitle: { zh: "兩飯店步行可達，開車更省力", en: "Both hotels are very close" }, ui: { dot: 'black', tag: { zh:'宿', en:'Stay'}, tagColor: 'bg-gray-200 text-gray-700' } },
-                    { time: "08:00", title: { zh: "🔀 分支活動：浮潛組 / 沙灘組", en: "🔀 Split Activity: Snorkel or Beach" }, subtitle: { zh: "浮潛：鎖港波賽頓海底郵筒 (需預約)\n沙灘：隘門沙灘散步", en: "A: Poseidon Snorkeling (Booked)\nB: Aimen Beach Walk" }, ui: { dot: 'hollow-blue' } },
-                    { time: "10:00", title: { zh: "全員會合出發", en: "Meet up to depart" }, subtitle: { zh: "集合點：鎖港波賽頓門口", en: "Meet at Poseidon, Suogang" }, ui: { dot: 'black', map: true } },
-                    { time: "10:30", title: { zh: "① 順路景點：風櫃洞", en: "① Fenggui Blowholes" }, subtitle: { zh: "漲潮最壯觀，停留約 45 分", en: "Best at high tide, 45 mins" }, ui: { dot: 'hollow-blue' } },
-                    { time: "11:45", title: { zh: "② 澎福古棗味", en: "② Pengfu Ancient Date Flavor" }, subtitle: { zh: "買炸棗或體驗DIY (注意營業時間)", en: "Buy local snacks or try DIY" }, ui: { dot: 'gold' } },
-                    { time: "12:30", title: { zh: "午餐：湖西附近海鮮小吃", en: "Lunch: Local Seafood" }, ui: { dot: 'rust', tag: { zh:'餐', en:'Eat'}, tagColor: 'bg-red-100 text-red-600' } },
-                    { time: "13:30", title: { zh: "及林春咖啡館", en: "Jilin Spring Café" }, subtitle: { zh: "隘門沙灘旁，無敵海景", en: "Coffee with stunning sea views" }, ui: { dot: 'hollow-blue' } },
-                    { time: "15:30", title: { zh: "③ 奎壁山摩西分海", en: "③ Kuibishan Moses Parting Sea" }, subtitle: { zh: "✅ 退潮時段 15:30—18:30，停留約 1.5hr", en: "✅ Low tide window 15:30-18:30" }, ui: { dot: 'navy', map: true } },
-                    { time: "17:00", title: { zh: "返程採購伴手禮", en: "Souvenir Run" }, subtitle: { zh: "外婆餅店 · 郵局菜脯餅 · 龍達牛軋糖", en: "Grandma's Cake, Longda Nougat" }, ui: { dot: 'gold' } },
-                    { time: "17:30", title: { zh: "還車，步行回喜來登 Check-in", en: "Return Car, Check-in Sheraton" }, subtitle: { zh: "最晚 20:00 需還車", en: "Return by 20:00 latest" }, ui: { dot: 'black' } },
-                    { time: "18:30", title: { zh: "晚餐：珍海味活海鮮 / 富國海鮮", en: "Dinner: Zhen Hai Wei / Fuguo" }, subtitle: { zh: "珍海味建議提前訂位", en: "Zhen Hai Wei needs reservation" }, ui: { dot: 'rust', tag: { zh:'餐', en:'Eat'}, tagColor: 'bg-red-100 text-red-600' } }
-                ]
-            },
-            {
-                id: "day4", num: "04", dateStr: { zh: "5/16 六", en: "May 16 Sat" },
-                headerTitle: { zh: "全天跳島 · 藍洞＋七美", en: "Full Day Hopping · Blue Cave" },
-                tag: { zh: "南島", en: "South Isles" },
-                events: [
-                    { time: "06:15", title: { zh: "早餐快速外帶", en: "Quick Breakfast" }, subtitle: { zh: "老張 / 郵局口蔥油餅", en: "Grab and go flatbreads" }, ui: { dot: 'rust' } },
-                    { time: "07:00", title: { zh: "南海遊客中心報到", en: "Check in at Visitor Center" }, subtitle: { zh: "必備：暈船藥・防曬・帽子", en: "Bring motion sickness meds, hat" }, ui: { dot: 'black', map: true } },
-                    { time: "07:30", title: { zh: "🚢 藍洞＋南方四島＋七美一日遊", en: "🚢 Blue Cave + Qimei Tour" }, subtitle: { zh: "Klook，請提早訂", en: "Booked via Klook" }, ui: { dot: 'navy' } },
-                    { time: "09:00", title: { zh: "東吉嶼登島", en: "Dongji Island" }, subtitle: { zh: "停留 70 分鐘，燈塔、古厝步行", en: "70 mins, Lighthouse, Old houses" }, ui: { dot: 'hollow-blue' } },
-                    { time: "10:30", title: { zh: "西吉藍洞巡航", en: "Xiji Blue Cave Cruise" }, subtitle: { zh: "船上觀賞藍洞及周邊島嶼", en: "View from the boat" }, ui: { dot: 'hollow-blue' } },
-                    { time: "11:30", title: { zh: "七美島登島 (午餐自理)", en: "Qimei Island (Lunch self-arranged)" }, subtitle: { zh: "停留 3 小時，雙心石滬・望夫石", en: "3 hours, Twin-Heart Stone Weir" }, ui: { dot: 'gold', map: true } },
-                    { time: "16:00", title: { zh: "回到南海遊客中心，步行回飯店", en: "Return to Visitor Center & Hotel" }, ui: { dot: 'navy' } },
-                    { time: "17:00", title: { zh: "飯店休息盥洗", en: "Rest and Freshen Up" }, subtitle: { zh: "今天體力消耗大，好好放鬆", en: "Long day, take it easy" }, ui: { dot: 'black', tag: { zh:'宿', en:'Stay'}, tagColor: 'bg-gray-200 text-gray-700' } },
-                    { time: "18:30", title: { zh: "晚餐：澎湖大哥燒 / 享燒烤", en: "Dinner: BBQ Options" }, subtitle: { zh: "享燒烤只收現金", en: "Enjoy BBQ is Cash Only!" }, ui: { dot: 'rust', tag: { zh:'餐', en:'Eat'}, tagColor: 'bg-red-100 text-red-600' } },
-                    { time: "20:30", title: { zh: "消夜：東東大腸香腸 / 藍媽媽仙草", en: "Late night: Sausage or Jelly" }, ui: { dot: 'rust' } }
-                ]
-            },
-            {
-                id: "day5", num: "05", dateStr: { zh: "5/17 日", en: "May 17 Sun" },
-                headerTitle: { zh: "早安澎湖 · 揮別藍海", en: "Last Morning · Fly Home" },
-                tag: { zh: "返程", en: "Return" },
-                events: [
-                    { time: "06:30", title: { zh: "飯店早餐", en: "Hotel Breakfast" }, ui: { dot: 'rust', tag: { zh:'餐', en:'Eat'}, tagColor: 'bg-red-100 text-red-600' } },
-                    { time: "07:30", title: { zh: "退房・接駁 / 計程車赴機場", en: "Check out, Taxi to Airport" }, subtitle: { zh: "提前預約，約 15 分", en: "Pre-arranged, ~15 mins" }, ui: { dot: 'black', map: true, tag: { zh:'宿', en:'Stay'}, tagColor: 'bg-gray-200 text-gray-700' } },
-                    { time: "08:00", title: { zh: "機場報到 B7-8602", en: "Airport Check-in B7-8602" }, subtitle: { zh: "08:00 前完成", en: "Complete by 08:00" }, ui: { dot: 'hollow-blue', map: true } },
-                    { time: "08:55", title: { zh: "起飛！MZG → TSA", en: "Depart! MZG → TSA" }, ui: { dot: 'navy', tag: { zh:'飛', en:'Fly'}, tagColor: 'bg-gray-200 text-gray-700' } },
-                    { time: "09:45", title: { zh: "抵達松山機場，旅程圓滿！", en: "Arrive at TSA, Trip Complete!" }, ui: { dot: 'gold', map: true, tag: { zh:'★', en:'★'}, tagColor: 'bg-yellow-100 text-yellow-700' } }
-                ]
-            }
-        ];
+    function eventHtml(e,last){
+      const dot = colors[e.k] || 'bg-ocean';
+      const tag = tagText[e.k] ? `<span class="absolute right-0 top-0 rounded-md bg-sand px-1.5 py-0.5 text-[0.62rem] font-black text-ink/55">${tagText[e.k][lang]}</span>` : '';
+      const map = e.maps ? e.maps.map(m => `<a target="_blank" rel="noopener" class="map-link inline-flex ml-2 align-middle rounded-full bg-ocean-light px-2 py-0.5 text-[0.65rem] font-black text-ocean-deep" href="${gmap(m.q)}">📍${m.label ? m.label[lang] : ui.map[lang]}</a>`).join('') : (e.map ? `<a target="_blank" rel="noopener" class="map-link inline-flex ml-2 align-middle rounded-full bg-ocean-light px-2 py-0.5 text-[0.65rem] font-black text-ocean-deep" href="${gmap(e.map)}">📍${ui.map[lang]}</a>` : '');
+      return `
+        <div class="flex min-h-[4.7rem] group">
+          <div class="w-14 shrink-0 pr-2 pt-[3px] text-right font-mono text-sm font-black text-ink/75">${e.t}</div>
+          <div class="w-5 shrink-0 relative flex justify-center">
+            ${!last?'<div class="absolute top-[18px] bottom-[-18px] w-px bg-sand-line"></div>':''}
+            <div class="mt-1.5 w-[13px] h-[13px] rounded-full ${dot} border-[3px] border-sand shadow-sm z-10"></div>
+          </div>
+          <div class="flex-1 pl-4 pr-7 pb-7 border-b border-sand-line/70 relative ${last?'border-b-0':''}">
+            <div class="font-black leading-snug text-[0.98rem] pt-[2px]">${e[lang]}${map}</div>
+            ${e['sub'+(lang==='zh'?'Zh':'En')]?`<div class="mt-1.5 text-xs leading-relaxed text-ink/50">${e['sub'+(lang==='zh'?'Zh':'En')]}</div>`:''}
+            ${tag}
+          </div>
+        </div>`;
+    }
 
-        const checklistData = [
-            { id: 'c1', title: { zh: "Klook 訂票 (雙島、藍洞)", en: "Klook Bookings (Islands)" }, sub: { zh: "旺季極易額滿，請盡早確認", en: "Peak season fills fast, confirm asap" } },
-            { id: 'c2', title: { zh: "預約租車", en: "Rental Car" }, sub: { zh: "5/13 機場取車 — 5/15 最晚 20:00 還車", en: "Pick up 5/13 - Return 5/15 20:00" } },
-            { id: 'c3', title: { zh: "餐廳訂位", en: "Restaurant Reservations" }, sub: { zh: "來福海鮮 (06-926-2249) / 珍海味活海鮮", en: "Call Lai Fu & Zhen Hai Wei" } },
-            { id: 'c4', title: { zh: "波賽頓浮潛預約", en: "Poseidon Snorkeling" }, sub: { zh: "5/15 08:00 鎖港場次", en: "5/15 08:00 Slot" } },
-            { id: 'c5', title: { zh: "準備現金", en: "Prepare Cash" }, sub: { zh: "享燒烤及部分小吃攤不收信用卡", en: "Some BBQ/Stalls are cash only" } },
-            { id: 'c6', title: { zh: "行前裝備", en: "Packing List" }, sub: { zh: "暈船藥、防曬 SPF50+、薄外套、帽子", en: "Meds, SPF50+, Jacket, Hat" } }
-        ];
-
-        // --- Render Functions ---
-        function init() {
-            updateStaticUI();
-            renderTabs();
-            renderContent();
-        }
-
-        function toggleLang() {
-            currentLang = currentLang === 'zh' ? 'en' : 'zh';
-            document.getElementById('lang-btn').innerText = currentLang === 'zh' ? 'EN' : '中';
-            init();
-        }
-
-        function updateStaticUI() {
-            document.getElementById('ui-hero-title').innerHTML = uiText.heroTitle[currentLang];
-            document.getElementById('ui-hero-desc').innerText = uiText.heroDesc[currentLang];
-            document.getElementById('ui-stat-days').innerText = uiText.statDays[currentLang];
-            document.getElementById('ui-stat-nights').innerText = uiText.statNights[currentLang];
-            document.getElementById('ui-stat-hops').innerText = uiText.statHops[currentLang];
-            document.getElementById('ui-stat-special').innerText = uiText.statSpecial[currentLang];
-            document.getElementById('ui-stat-special-sub').innerText = uiText.statSpecialSub[currentLang];
-            document.getElementById('ui-flight-out').innerText = uiText.flightOut[currentLang];
-            document.getElementById('ui-flight-in').innerText = uiText.flightIn[currentLang];
-            document.getElementById('ui-weather-title').innerText = uiText.weatherTitle[currentLang];
-            document.getElementById('ui-weather-link').innerHTML = uiText.weatherLink[currentLang];
-        }
-
-        function renderTabs() {
-            const container = document.getElementById('tabs-container');
-            container.innerHTML = '';
-
-            // Days Tabs
-            itineraryData.forEach((day, index) => {
-                const isActive = activeTabIndex === index;
-                const btn = document.createElement('button');
-                btn.onclick = () => setActiveTab(index);
-                
-                btn.className = `shrink-0 px-4 pb-2 pt-1 relative transition-colors focus:outline-none flex items-baseline gap-1.5 ${isActive ? 'text-navy' : 'text-dark/40 hover:text-dark/70'}`;
-                const borderHtml = isActive ? `<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-navy"></div>` : '';
-                
-                btn.innerHTML = `
-                    <span class="font-playfair text-2xl italic font-bold tracking-tighter">${day.num}</span>
-                    <span class="font-sans text-xs tracking-widest whitespace-nowrap ${isActive ? 'font-bold' : ''}">${day.dateStr[currentLang]}</span>
-                    ${borderHtml}
-                `;
-                container.appendChild(btn);
-            });
-
-            // Checklist Tab
-            const isChecklistActive = activeTabIndex === -1;
-            const checkBtn = document.createElement('button');
-            checkBtn.onclick = () => setActiveTab(-1);
-            checkBtn.className = `shrink-0 px-5 pb-2 pt-1 ml-auto relative transition-colors focus:outline-none flex items-center gap-1 ${isChecklistActive ? 'text-navy' : 'text-dark/50 hover:text-dark/80'}`;
-            const checkBorder = isChecklistActive ? `<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-navy"></div>` : '';
-            checkBtn.innerHTML = `
-                <span class="text-sm">★</span>
-                <span class="font-sans text-sm tracking-widest ${isChecklistActive ? 'font-bold' : 'font-medium'}">${uiText.tabChecklist[currentLang]}</span>
-                ${checkBorder}
-            `;
-            container.appendChild(checkBtn);
-        }
-
-        function setActiveTab(index) {
-            if (activeTabIndex === index) return;
-            activeTabIndex = index;
-            renderTabs();
-            renderContent();
-        }
-
-        function renderContent() {
-            const container = document.getElementById('content-container');
-            container.innerHTML = '';
-
-            if (activeTabIndex === -1) {
-                // Render Checklist
-                const wrapper = document.createElement('div');
-                wrapper.className = "animate-fade-in pt-8 pb-12";
-                let listHtml = `
-                    <div class="mb-8 pl-2">
-                        <div class="text-xs text-dark/50 tracking-[0.2em] font-mono mb-2 uppercase">Pre-trip</div>
-                        <h2 class="font-serif text-[2rem] font-bold text-navy">${currentLang === 'zh' ? '行前必做清單' : 'Pre-Trip Checklist'}</h2>
-                    </div>
-                    <div class="space-y-4">
-                `;
-                checklistData.forEach(item => {
-                    listHtml += `
-                        <label class="flex items-start gap-4 p-4 rounded-xl border border-sand-dark bg-white/50 cursor-pointer hover:bg-white transition-colors group">
-                            <div class="mt-0.5 w-5 h-5 rounded border-2 border-navy/30 flex items-center justify-center group-hover:border-navy transition-colors relative overflow-hidden shrink-0">
-                                <input type="checkbox" class="absolute inset-0 opacity-0 cursor-pointer peer">
-                                <svg class="w-3.5 h-3.5 text-navy opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                            </div>
-                            <div>
-                                <div class="font-bold text-dark text-lg leading-tight mb-1">${item.title[currentLang]}</div>
-                                <div class="text-xs text-dark/60">${item.sub[currentLang]}</div>
-                            </div>
-                        </label>
-                    `;
-                });
-                listHtml += `</div>`;
-                wrapper.innerHTML = listHtml;
-                container.appendChild(wrapper);
-            } else {
-                // Render Day Timeline
-                const day = itineraryData[activeTabIndex];
-                const wrapper = document.createElement('div');
-                wrapper.className = "animate-fade-in pt-6 pb-12";
-
-                const dateParts = day.dateStr[currentLang].split(' ');
-                wrapper.innerHTML = `
-                    <div class="mb-10 pl-2">
-                        <div class="text-[0.65rem] text-dark/50 tracking-[0.2em] font-mono mb-2 uppercase">${uiText.uiDay[currentLang]}${day.num.replace('0','')} · ${dateParts[0]} ${dateParts[1] ? `(${dateParts[1]})` : ''}</div>
-                        <div class="flex items-start gap-3 mb-2">
-                            <div class="font-playfair text-[4rem] leading-[0.8] italic font-black text-navy tracking-tighter">${day.num}</div>
-                            <div class="pt-2">
-                                <h2 class="font-serif text-2xl font-bold text-dark tracking-wide mb-2">${day.headerTitle[currentLang]}</h2>
-                                <span class="px-2.5 py-0.5 bg-navy/10 text-navy text-xs rounded-full font-bold tracking-widest">${day.tag[currentLang]}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-
-                const tlContainer = document.createElement('div');
-                tlContainer.className = "ml-1"; // Removed space-y-0 to use flex completely
-
-                day.events.forEach((event) => {
-                    const itemDiv = document.createElement('div');
-                    // ★ 使用精確的 3 欄 Flexbox 佈局，絕對避免文字與圓點重疊 ★
-                    itemDiv.className = "flex items-stretch group min-h-[4.5rem]";
-
-                    let dotClasses = "w-[13px] h-[13px] rounded-full border-[2.5px] border-sand relative z-10 box-content shadow-sm ";
-                    if (event.ui.dot === 'rust') dotClasses += "bg-rust";
-                    else if (event.ui.dot === 'black') dotClasses += "bg-dark";
-                    else if (event.ui.dot === 'navy') dotClasses += "bg-navy";
-                    else if (event.ui.dot === 'gold') dotClasses += "bg-gold";
-                    else if (event.ui.dot === 'hollow-blue') dotClasses += "border-[#163a4a] bg-transparent border-2";
-
-                    const mapHtml = event.ui.map ? `
-                        <button class="inline-flex items-center gap-0.5 px-2 py-0.5 bg-sky-100/80 text-navy rounded-full text-[0.65rem] font-bold ml-2 translate-y-[-1px]">
-                            ${uiText.tagMap[currentLang]}
-                        </button>
-                    ` : '';
-
-                    const rightTagHtml = event.ui.tag ? `
-                        <div class="absolute right-0 top-0 mt-1">
-                            <span class="min-w-[20px] px-1 h-5 flex items-center justify-center rounded text-[0.6rem] font-bold ${event.ui.tagColor}">${event.ui.tag[currentLang]}</span>
-                        </div>
-                    ` : '';
-
-                    itemDiv.innerHTML = `
-                        <!-- Column 1: Time (固定寬度) -->
-                        <div class="w-14 shrink-0 text-right pr-2 pt-[3px] font-mono font-bold text-sm tracking-tighter text-dark/80">
-                            ${event.time}
-                        </div>
-                        
-                        <!-- Column 2: Line & Dot (固定寬度且對中) -->
-                        <div class="w-5 shrink-0 relative flex justify-center">
-                            <!-- 垂直線：精準控制上下長度 -->
-                            <div class="absolute top-[16px] bottom-[-16px] w-[1px] bg-sand-dark z-0 group-last:hidden"></div>
-                            <!-- 圓點 -->
-                            <div class="mt-1.5 ${dotClasses}"></div>
-                        </div>
-                        
-                        <!-- Column 3: Content (佔滿剩餘寬度) -->
-                        <div class="flex-1 pl-4 pr-6 pb-8 border-b border-sand-dark/50 group-last:border-0 relative">
-                            <div class="font-sans font-bold text-dark text-[0.95rem] leading-snug pt-[3px]">
-                                ${event.title[currentLang].replace('\n', '<br>')}
-                                ${mapHtml}
-                            </div>
-                            ${event.subtitle ? `<div class="text-xs text-dark/50 mt-1.5 leading-relaxed font-sans">${event.subtitle[currentLang].replace('\n', '<br>')}</div>` : ''}
-                            
-                            ${rightTagHtml}
-                        </div>
-                    `;
-                    tlContainer.appendChild(itemDiv);
-                });
-
-                wrapper.appendChild(tlContainer);
-                container.appendChild(wrapper);
-            }
-        }
-
-        // --- Start ---
-        document.addEventListener('DOMContentLoaded', init);
-
-    </script>
+    function setActive(i){ active = i; renderWeather(); renderTabs(); renderDay(); window.scrollTo({top: 0, behavior:'smooth'}); }
+    document.getElementById('langBtn').addEventListener('click', ()=>{ lang = lang==='zh'?'en':'zh'; applyLang(); renderWeather(); renderTabs(); renderDay(); });
+    applyLang(); renderWeather(); renderTabs(); renderDay();
+  </script>
 </body>
 </html>
